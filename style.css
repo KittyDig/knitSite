@@ -1,3 +1,18 @@
+@font-face {
+  font-family: 'Bauhaus';
+
+  src: url('assets/BauhausBold.otf') format('opentype');
+
+  font-display: swap;
+}
+
+h1,
+h2,
+.section span,
+.card p {
+  font-family: 'Bauhaus', sans-serif;
+}
+
 .container {
   position: relative;
   width: 100%;
