@@ -163,15 +163,13 @@ body {
 
 /* image placeholder */
 
-.image-placeholder {
+.card img {
   width: 100%;
   height: 300px;
 
-  background: linear-gradient(
-    135deg,
-    #d9d9d9,
-    #bfbfbf
-  );
+  object-fit: cover;
+
+  display: block;
 }
 
 /* text */
