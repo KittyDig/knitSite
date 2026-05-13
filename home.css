@@ -1,0 +1,88 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Clickable sections*/
+.section {
+  position: absolute;
+  inset: 0;
+  text-decoration: none;
+  color: black;
+  font-size: 3rem;
+  font-weight: bold;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Knit section */
+.knit {
+  background: #ddd;
+  clip-path: polygon(
+    0 0,
+    50% 0,
+    50% 45%,
+    0 70%
+  );
+}
+
+.knit span {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+}
+
+/* Sew section */
+.sew {
+  background: #eee;
+  clip-path: polygon(
+    50% 0,
+    100% 0,
+    100% 70%,
+    50% 45%
+  );
+}
+
+.sew span {
+  position: absolute;
+  top: 80px;
+  right: 80px;
+}
+
+/* Other section */
+.other {
+  background: #ccc;
+  clip-path: polygon(
+    0 70%,
+    50% 45%,
+    100% 70%,
+    100% 100%,
+    0 100%
+  );
+}
+
+.other span {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Centred icon */
+.center-icon {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  z-index: 10;
+}
+
+.center-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
