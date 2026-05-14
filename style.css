@@ -203,3 +203,145 @@ body {
 
   text-align: center;
 }
+
+/* About page */
+
+.about-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  font-family: 'Bauhaus', sans-serif;
+}
+
+/* Bg Image */
+
+.about-background {
+  position: fixed;
+
+  inset: 0;
+
+  background-image: url("assets/image-placeholder.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  filter: brightness(0.5);
+
+  z-index: -1;
+}
+
+/* Main containter */
+
+.about-container {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* header */
+
+.about-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 30px 50px;
+
+  color: white;
+}
+
+/* logo */
+
+.home-logo img {
+  width: 70px;
+  height: 70px;
+
+  object-fit: contain;
+
+  transition: transform 0.3s ease;
+}
+
+.home-logo img:hover {
+  transform: scale(1.08);
+}
+
+/* title */
+
+.about-header h1 {
+  font-size: 4rem;
+
+  letter-spacing: 2px;
+}
+
+/* content space*/
+
+.about-content {
+  flex: 1;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px;
+}
+
+/* card */
+
+.about-card {
+  max-width: 700px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  backdrop-filter: blur(8px);
+
+  padding: 50px;
+
+  border-radius: 30px;
+
+  color: #111;
+
+  line-height: 1.7;
+}
+
+/* text */
+
+.about-card h2 {
+  font-size: 2.5rem;
+
+  margin-bottom: 20px;
+}
+
+.about-card p {
+  margin-bottom: 20px;
+}
+
+.about-card ul {
+  padding-left: 20px;
+}
+
+.about-card li {
+  margin-bottom: 10px;
+}
+
+/* mobile */
+
+@media (max-width: 768px) {
+
+  .about-header {
+    padding: 20px;
+  }
+
+  .about-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .about-card {
+    padding: 30px;
+  }
+}
