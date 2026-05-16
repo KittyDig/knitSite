@@ -1,9 +1,24 @@
 @font-face {
   font-family: 'Bauhaus';
-
   src: url('assets/BauhausBold.otf') format('opentype');
-
   font-display: swap;
+}
+
+/* reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* general */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  color: #111;
+  min-height: 100vh;
 }
 
 h1,
@@ -13,6 +28,8 @@ h2,
   font-family: 'Bauhaus', sans-serif;
 }
 
+/* homepage */
+
 .container {
   position: relative;
   width: 100%;
@@ -20,7 +37,6 @@ h2,
   overflow: hidden;
 }
 
-/* Clickable sections*/
 .section {
   position: absolute;
   inset: 0;
@@ -32,15 +48,9 @@ h2,
   background-position: center;
 }
 
-/* Knit section */
 .knit {
   background: #ddd;
-  clip-path: polygon(
-    0 0,
-    50% 0,
-    50% 45%,
-    0 70%
-  );
+  clip-path: polygon(0 0, 50% 0, 50% 45%, 0 70%);
 }
 
 .knit span {
@@ -49,15 +59,9 @@ h2,
   left: 80px;
 }
 
-/* Sew section */
 .sew {
   background: #eee;
-  clip-path: polygon(
-    50% 0,
-    100% 0,
-    100% 70%,
-    50% 45%
-  );
+  clip-path: polygon(50% 0, 100% 0, 100% 70%, 50% 45%);
 }
 
 .sew span {
@@ -66,16 +70,9 @@ h2,
   right: 80px;
 }
 
-/* Other section */
 .other {
   background: #ccc;
-  clip-path: polygon(
-    0 70%,
-    50% 45%,
-    100% 70%,
-    100% 100%,
-    0 100%
-  );
+  clip-path: polygon(0 70%, 50% 45%, 100% 70%, 100% 100%, 0 100%);
 }
 
 .other span {
@@ -85,7 +82,6 @@ h2,
   transform: translateX(-50%);
 }
 
-/* Centred icon */
 .center-icon {
   position: absolute;
   top: 45%;
@@ -102,207 +98,174 @@ h2,
   object-fit: contain;
 }
 
-/* Sew page */
-
-/* reset */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* page */
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-  color: #111;
-  min-height: 100vh;
-}
-
-/* header */
-
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 30px 50px;
-
-  background: white;
-  border-bottom: 1px solid #ddd;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-}
+/* logo */
 
 .home-logo img {
   width: 70px;
   height: 70px;
-
   object-fit: contain;
-
-  transition: transform 0.3s ease;
-
+  transition: transform 0.3s ease, filter 0.3s ease;
   filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
 }
 
 .home-logo img:hover {
   transform: scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.9));
 }
 
-/* gallery */
+/* sew page */
+
+.sew-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.sew-background {
+  position: fixed;
+  inset: 0;
+  background-image: url("assets/bg-Image2.png");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.45);
+  z-index: -1;
+}
+
+.sew-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sew-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 50px;
+  color: white;
+}
+
+.sew-header h1 {
+  font-size: 4rem;
+  letter-spacing: 2px;
+}
 
 .gallery {
+  flex: 1;
   display: grid;
-
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-
   gap: 30px;
-
   padding: 50px;
 }
 
-/* card */
-
 .card {
-  background: white;
-
-  border-radius: 20px;
-
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border-radius: 25px;
   overflow: hidden;
-
-  transition: transform 0.3s ease;
-
+  transition: transform 0.3s ease, background 0.3s ease;
   cursor: pointer;
 }
 
-/* hover */
-
 .card:hover {
   transform: scale(1.03);
+  background: rgba(255, 255, 255, 0.88);
 }
-
-/* image placeholder */
 
 .card img {
   width: 100%;
   height: 300px;
-
   object-fit: cover;
-
   display: block;
 }
 
-/* text */
-
 .card p {
   padding: 20px;
-
   font-size: 1.1rem;
-
   text-align: center;
+  color: #111;
 }
 
-/* About page */
+.sew-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 30px;
+  z-index: 5;
+}
+
+.sew-footer a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: opacity 0.3s ease;
+}
+
+.sew-footer a:hover {
+  opacity: 0.7;
+}
+
+/* about page */
 
 .about-page {
   position: relative;
-
   min-height: 100vh;
-
   overflow-x: hidden;
-
   font-family: 'Bauhaus', sans-serif;
 }
 
-/* Bg Image */
-
 .about-background {
   position: fixed;
-
   inset: 0;
-
   background-image: url("assets/bg-Image2.png");
-
   background-size: cover;
   background-position: center;
-
   filter: brightness(0.5);
-
   z-index: -1;
 }
 
-/* Main containter */
-
 .about-container {
   min-height: 100vh;
-
   display: flex;
   flex-direction: column;
-
   position: relative;
 }
 
-/* header */
-
 .about-header {
   display: flex;
-
   justify-content: space-between;
   align-items: center;
-
   padding: 30px 50px;
-
   color: white;
 }
 
-/* title */
-
 .about-header h1 {
   font-size: 4rem;
-
   letter-spacing: 2px;
 }
 
-/* content space*/
-
 .about-content {
   flex: 1;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   padding: 50px;
 }
-
-/* card */
 
 .about-card {
   max-width: 700px;
-
   background: rgba(255, 255, 255, 0.7);
-
   backdrop-filter: blur(8px);
-
   padding: 50px;
-
   border-radius: 30px;
-
   color: #111;
-
   line-height: 1.7;
 }
 
-/* text */
-
 .about-card h2 {
   font-size: 2.5rem;
-
   margin-bottom: 20px;
 }
 
@@ -318,52 +281,54 @@ body {
   margin-bottom: 10px;
 }
 
+.about-footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 30px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+}
+
+.about-footer a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: opacity 0.3s ease;
+}
+
+.about-footer a:hover {
+  opacity: 0.7;
+}
+
 /* mobile */
 
 @media (max-width: 768px) {
-
-  .about-header {
+  .about-header,
+  .sew-header {
     padding: 20px;
   }
 
-  .about-header h1 {
+  .about-header h1,
+  .sew-header h1 {
     font-size: 2.5rem;
   }
 
   .about-card {
     padding: 30px;
   }
-}
 
-/* footer about me links */
+  .gallery {
+    padding: 20px;
+  }
 
-.about-footer {
-  width: 100%;
-
-  display: flex;
-
-  justify-content: center;
-  gap: 40px;
-
-  padding: 30px;
-
-  position: absolute;
-  bottom: 0;
-  left: 0;
-
-  z-index: 5;
-}
-
-.about-footer a {
-  color: white;
-
-  text-decoration: none;
-
-  font-size: 1.2rem;
-
-  transition: opacity 0.3s ease;
-}
-
-.about-footer a:hover {
-  opacity: 0.7;
+  .sew-footer,
+  .about-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
 }
