@@ -124,7 +124,7 @@ h2,
 .sew-background {
   position: fixed;
   inset: 0;
-  background-image: url("assets/bg-Image2.png");
+  background-image: url("assets/bg-ImagePool.png");
   background-size: cover;
   background-position: center;
   filter: brightness(0.45);
