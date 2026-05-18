@@ -26,6 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setTimeout(function () {
       ripple.remove();
-    }, 1400);
+    }, 2200);
   });
 });
