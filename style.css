@@ -335,52 +335,41 @@ h2,
 
 /* bg ripple effect */
 
-.cursor-ripple {
+.ripple-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.water-ripple {
   position: fixed;
 
-  width: 300px;
-  height: 300px;
+  width: 20px;
+  height: 20px;
 
+  border: 2px solid rgba(255, 255, 255, 0.65);
   border-radius: 50%;
 
-  pointer-events: none;
+  left: 0;
+  top: 0;
 
-  z-index: 1;
+  transform: translate(-50%, -50%) scale(0);
 
-  background: radial-gradient(
-    circle,
-    rgba(255,255,255,0.12) 0%,
-    rgba(255,255,255,0.06) 30%,
-    rgba(255,255,255,0.02) 55%,
-    transparent 75%
-  );
+  animation: ripple-expand 1.4s ease-out forwards;
 
-  animation: pulse 4s infinite ease-in-out;
+  mix-blend-mode: screen;
+}
 
-  @keyframes pulse {
-
+@keyframes ripple-expand {
   0% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  50% {
-    transform: translate(-50%, -50%) scale(1.08);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.9;
   }
 
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(10);
+    opacity: 0;
   }
-}
-
-backdrop-filter: blur(8px) saturate(140%);
-
-  mix-blend-mode: screen;
-
-  transform: translate(-50%, -50%);
-
-  transition:
-    width 0.3s ease,
-    height 0.3s ease;
-
-  backdrop-filter: blur(4px);
 }

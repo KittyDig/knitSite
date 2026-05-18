@@ -1,25 +1,31 @@
-const rippleLayer = document.querySelector(".ripple-layer");
+document.addEventListener("DOMContentLoaded", function () {
+  const rippleLayer = document.querySelector(".ripple-layer");
 
-let lastRippleTime = 0;
+  if (!rippleLayer) {
+    console.log("Ripple layer not found");
+    return;
+  }
 
-document.addEventListener("mousemove", function (event) {
-  const now = Date.now();
+  let lastRippleTime = 0;
 
-  // controls how often ripples appear
-  if (now - lastRippleTime < 120) return;
+  document.addEventListener("mousemove", function (event) {
+    const now = Date.now();
 
-  lastRippleTime = now;
+    if (now - lastRippleTime < 120) return;
 
-  const ripple = document.createElement("span");
+    lastRippleTime = now;
 
-  ripple.classList.add("water-ripple");
+    const ripple = document.createElement("span");
 
-  ripple.style.left = `${event.clientX}px`;
-  ripple.style.top = `${event.clientY}px`;
+    ripple.classList.add("water-ripple");
 
-  rippleLayer.appendChild(ripple);
+    ripple.style.left = event.clientX + "px";
+    ripple.style.top = event.clientY + "px";
 
-  setTimeout(() => {
-    ripple.remove();
-  }, 1400);
+    rippleLayer.appendChild(ripple);
+
+    setTimeout(function () {
+      ripple.remove();
+    }, 1400);
+  });
 });
