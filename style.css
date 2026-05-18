@@ -332,3 +332,36 @@ h2,
     gap: 15px;
   }
 }
+
+/* bg ripple effect */
+
+.cursor-ripple {
+  position: fixed;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.06) 30%,
+    rgba(255,255,255,0.02) 55%,
+    transparent 75%
+  );
+
+  mix-blend-mode: screen;
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+
+  backdrop-filter: blur(4px);
+}
