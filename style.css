@@ -355,6 +355,25 @@ h2,
     transparent 75%
   );
 
+  animation: pulse 4s infinite ease-in-out;
+
+  @keyframes pulse {
+
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+backdrop-filter: blur(8px) saturate(140%);
+
   mix-blend-mode: screen;
 
   transform: translate(-50%, -50%);
