@@ -119,22 +119,38 @@ h2,
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  background: black;
 }
 
+/* actual rippling background */
 .sew-background {
   position: fixed;
   inset: 0;
+
   background-image: url("assets/bg-ImagepOOL2.png");
   background-size: cover;
   background-position: center;
-  filter: brightness(0.45);
-  z-index: -1;
+
+  z-index: 0;
 }
 
+/* dark overlay */
+.sew-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  pointer-events: none;
+}
+
+/* content above water */
 .sew-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+
   position: relative;
   z-index: 2;
 }
