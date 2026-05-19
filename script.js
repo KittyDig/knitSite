@@ -14,7 +14,7 @@ $(document).ready(function () {
     const now = Date.now();
 
     // gentle delay between ripples
-    if (now - lastMoveTime < 180) return;
+    if (now - lastMoveTime < 140) return;
 
     lastMoveTime = now;
 
