@@ -2,7 +2,7 @@ const canvas = document.getElementById("water-canvas");
 const ctx = canvas.getContext("2d");
 
 const image = new Image();
-image.src = "assets/bg-ImagePool.png";
+image.src = "assets/bg-ImagepOOL2.png";
 
 let width;
 let height;
