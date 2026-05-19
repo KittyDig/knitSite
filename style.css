@@ -136,6 +136,7 @@ h2,
   display: flex;
   flex-direction: column;
   position: relative;
+  z-index: 2;
 }
 
 .sew-header {
@@ -331,23 +332,4 @@ h2,
     align-items: center;
     gap: 15px;
   }
-}
-
-/* bg ripple effect */
-
-#water-canvas {
-  position: fixed;
-  inset: 0;
-
-  width: 100vw;
-  height: 100vh;
-
-  z-index: -1;
-
-  display: block;
-}
-
-.sew-container {
-  position: relative;
-  z-index: 2;
 }
