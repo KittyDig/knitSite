@@ -1,8 +1,18 @@
 $(document).ready(function () {
   $(".sew-background").ripples({
-    resolution: 256,
-    dropRadius: 20,
-    perturbance: 0.04,
-    interactive: true
+    resolution: 512,
+    dropRadius: 25,
+    perturbance: 0.08,
+    interactive: false
+  });
+
+  $(document).on("mousemove", function (event) {
+    $(".sew-background").ripples(
+      "drop",
+      event.clientX,
+      event.clientY,
+      25,
+      0.04
+    );
   });
 });
