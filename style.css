@@ -343,3 +343,93 @@ h2,
     gap: 15px;
   }
 }
+
+/* other page */
+
+.other-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: black;
+}
+
+.other-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+/* words floating around */
+.floating-categories {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-word {
+  position: absolute;
+
+  font-family: 'Bauhaus', sans-serif;
+  font-size: 3.5rem;
+
+  color: black;
+  text-decoration: none;
+
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+
+  animation-name: swim;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.word-one {
+  top: 20%;
+  left: 10%;
+  animation-duration: 14s;
+}
+
+.word-two {
+  top: 45%;
+  left: 60%;
+  animation-duration: 18s;
+}
+
+.word-three {
+  top: 65%;
+  left: 25%;
+  animation-duration: 20s;
+}
+
+.word-four {
+  top: 30%;
+  left: 75%;
+  animation-duration: 16s;
+}
+
+.word-five {
+  top: 75%;
+  left: 70%;
+  animation-duration: 22s;
+}
+
+@keyframes swim {
+  0% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translate(80px, -40px) rotate(4deg);
+  }
+
+  100% {
+    transform: translate(-60px, 50px) rotate(-2deg);
+  }
+}
+
+.floating-word:hover {
+  transform: scale(1.1);
+  color: white;
+}
