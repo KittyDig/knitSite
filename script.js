@@ -32,7 +32,7 @@ $(document).ready(function () {
 
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
-  const words = document.querySelectorAll(".floating-word");
+  const words = document.querySelectorAll(".floating-categories a");
 
   if (!container || words.length === 0) return;
 
@@ -105,6 +105,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       word.style.left = item.x + "px";
       word.style.top = item.y + "px";
+
+      const angle = Math.atan2(item.speedY, item.speedX) * 180 / Math.PI;
+
+word.style.transform =
+  `translate(0,0) rotate(${angle * 0.15}deg)`;
     });
 
     requestAnimationFrame(animateWords);

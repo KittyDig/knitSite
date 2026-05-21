@@ -369,21 +369,31 @@ h2,
   overflow: hidden;
 }
 
-.floating-word {
+.floating-categories a {
   position: absolute;
-
-  font-family: 'Bauhaus', sans-serif;
-  font-size: 3.5rem;
-
-  color: black;
-  text-decoration: none;
-
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
-
-  transition: color 0.3s ease;
-  will-change: left, top;
+  display: block;
 }
 
-.floating-word:hover {
-  color: white;
+.floating-fish {
+  width: 260px;
+
+  height: auto;
+
+  display: block;
+
+  user-select: none;
+
+  pointer-events: auto;
+
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.25));
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.floating-fish:hover {
+  transform: scale(1.05);
+
+  filter: drop-shadow(0 0 18px rgba(255,255,255,0.45));
 }
