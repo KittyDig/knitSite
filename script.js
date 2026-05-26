@@ -93,13 +93,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        const minDistance = (aWidth + bWidth) / 2.6;
+        const minDistance = (aWidth + bWidth) / 4;
 
         if (distance < minDistance && distance > 0) {
           const overlap = minDistance - distance;
 
-          const pushX = (dx / distance) * overlap * 0.02;
-          const pushY = (dy / distance) * overlap * 0.02;
+          const pushX = (dx / distance) * overlap * 0.003;
+          const pushY = (dy / distance) * overlap * 0.003;
 
           a.speedX -= pushX;
           a.speedY -= pushY;
