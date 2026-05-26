@@ -1,53 +1,24 @@
-$(document).ready(function () {
-
-  $(".sew-background").ripples({
-    resolution: 512,
-    dropRadius: 18,
-    perturbance: 0.03,
-    interactive: false
-  });
-
-  let lastMoveTime = 0;
-
-  $(document).on("mousemove", function (event) {
-
-    const now = Date.now();
-
-    // gentle delay between ripples
-    if (now - lastMoveTime < 140) return;
-
-    lastMoveTime = now;
-
-    $(".sew-background").ripples(
-      "drop",
-      event.clientX,
-      event.clientY,
-      14,      // ripple size
-      0.018    // ripple strength
-    );
-
-  });
-
-});
-
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
-  const words = document.querySelectorAll(".floating-categories a");
+  const fishElements = document.querySelectorAll(".floating-categories a");
 
-  if (!container || words.length === 0) return;
+  if (!container || fishElements.length === 0) return;
 
   const mouse = {
     x: -9999,
     y: -9999
   };
 
-  const floatingWords = [];
+  const fish = [];
 
-  words.forEach(function (word, index) {
-    floatingWords.push({
-      element: word,
-      x: 80 + index * 180,
-      y: 80 + index * 70,
+  fishElements.forEach(function (element) {
+    const maxX = container.clientWidth - element.offsetWidth;
+    const maxY = container.clientHeight - element.offsetHeight;
+
+    fish.push({
+      element: element,
+      x: Math.random() * maxX,
+      y: Math.random() * maxY,
       speedX: (Math.random() - 0.5) * 0.8,
       speedY: (Math.random() - 0.5) * 0.8
     });
@@ -60,22 +31,19 @@ document.addEventListener("DOMContentLoaded", function () {
     mouse.y = event.clientY - containerRect.top;
   });
 
-  function animateWords() {
+  function animateFish() {
     const containerWidth = container.clientWidth;
     const containerHeight = container.clientHeight;
 
-    floatingWords.forEach(function (item) {
-      const word = item.element;
+    fish.forEach(function (item) {
+      const fishWidth = item.element.offsetWidth;
+      const fishHeight = item.element.offsetHeight;
 
-      const wordWidth = word.offsetWidth;
-      const wordHeight = word.offsetHeight;
+      const centerX = item.x + fishWidth / 2;
+      const centerY = item.y + fishHeight / 2;
 
-      const wordCenterX = item.x + wordWidth / 2;
-      const wordCenterY = item.y + wordHeight / 2;
-
-      const dx = wordCenterX - mouse.x;
-      const dy = wordCenterY - mouse.y;
-
+      const dx = centerX - mouse.x;
+      const dy = centerY - mouse.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
       const avoidDistance = 220;
 
@@ -92,28 +60,63 @@ document.addEventListener("DOMContentLoaded", function () {
       item.speedX *= 0.995;
       item.speedY *= 0.995;
 
-      if (item.x <= 0 || item.x + wordWidth >= containerWidth) {
+      if (item.x <= 0 || item.x + fishWidth >= containerWidth) {
         item.speedX *= -1;
       }
 
-      if (item.y <= 0 || item.y + wordHeight >= containerHeight) {
+      if (item.y <= 0 || item.y + fishHeight >= containerHeight) {
         item.speedY *= -1;
       }
 
-      item.x = Math.max(0, Math.min(item.x, containerWidth - wordWidth));
-      item.y = Math.max(0, Math.min(item.y, containerHeight - wordHeight));
-
-      word.style.left = item.x + "px";
-      word.style.top = item.y + "px";
-
-      const angle = Math.atan2(item.speedY, item.speedX) * 180 / Math.PI;
-
-word.style.transform =
-  `translate(0,0) rotate(${angle * 0.15}deg)`;
+      item.x = Math.max(0, Math.min(item.x, containerWidth - fishWidth));
+      item.y = Math.max(0, Math.min(item.y, containerHeight - fishHeight));
     });
 
-    requestAnimationFrame(animateWords);
+    // fish bounce off each other
+    for (let i = 0; i < fish.length; i++) {
+      for (let j = i + 1; j < fish.length; j++) {
+        const a = fish[i];
+        const b = fish[j];
+
+        const aWidth = a.element.offsetWidth;
+        const aHeight = a.element.offsetHeight;
+        const bWidth = b.element.offsetWidth;
+        const bHeight = b.element.offsetHeight;
+
+        const aCenterX = a.x + aWidth / 2;
+        const aCenterY = a.y + aHeight / 2;
+        const bCenterX = b.x + bWidth / 2;
+        const bCenterY = b.y + bHeight / 2;
+
+        const dx = bCenterX - aCenterX;
+        const dy = bCenterY - aCenterY;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        const minDistance = (aWidth + bWidth) / 2.6;
+
+        if (distance < minDistance && distance > 0) {
+          const overlap = minDistance - distance;
+
+          const pushX = (dx / distance) * overlap * 0.02;
+          const pushY = (dy / distance) * overlap * 0.02;
+
+          a.speedX -= pushX;
+          a.speedY -= pushY;
+
+          b.speedX += pushX;
+          b.speedY += pushY;
+        }
+      }
+    }
+
+    fish.forEach(function (item) {
+      item.element.style.left = item.x + "px";
+      item.element.style.top = item.y + "px";
+    });
+
+    requestAnimationFrame(animateFish);
   }
 
-  animateWords();
+  animateFish();
 });

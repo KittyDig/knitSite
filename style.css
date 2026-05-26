@@ -375,7 +375,7 @@ h2,
 }
 
 .floating-fish {
-  width: 540px;
+  width: clamp(220px, 22vw, 530px);
 
   height: auto;
 
