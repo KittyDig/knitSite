@@ -30,6 +30,35 @@ $(document).ready(function () {
 
 });
 
+const cards = document.querySelectorAll(".card");
+
+const modal = document.getElementById("project-modal");
+const modalImage = document.getElementById("modal-image");
+const modalTitle = document.getElementById("modal-title");
+const modalText = document.getElementById("modal-text");
+const modalClose = document.querySelector(".modal-close");
+
+cards.forEach(function (card) {
+  card.addEventListener("click", function () {
+    modalImage.src = card.dataset.image;
+    modalImage.alt = card.dataset.title;
+    modalTitle.textContent = card.dataset.title;
+    modalText.textContent = card.dataset.text;
+
+    modal.classList.add("open");
+  });
+});
+
+modalClose.addEventListener("click", function () {
+  modal.classList.remove("open");
+});
+
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) {
+    modal.classList.remove("open");
+  }
+});
+
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
   const fishElements = document.querySelectorAll(".floating-categories a");
@@ -104,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
       item.y = Math.max(0, Math.min(item.y, containerHeight - fishHeight));
     });
 
-    // fish bounce off each other
+    // fish kinda bounce off each other
     for (let i = 0; i < fish.length; i++) {
       for (let j = i + 1; j < fish.length; j++) {
         const a = fish[i];

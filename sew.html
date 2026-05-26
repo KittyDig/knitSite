@@ -31,7 +31,12 @@
     <!-- gallery images -->
     <section class="gallery">
 
-      <div class="card">
+      <div 
+        class="card"
+        data-title="Bee Athletic Dress"
+        data-image="assets/beeSuit.jpg"
+        data-text="just testing this outtttt"
+      >
         <img src="assets/beeSuit.jpg" alt="Image of a short dress in a bee pattern">
         <p>Bee Athletic Dress</p>
       </div>
@@ -73,6 +78,16 @@
     </footer>
 
   </main>
+
+  <div class="modal" id="project-modal">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+
+    <img id="modal-image" src="" alt="">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+  </div>
+</div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.ripples/0.5.3/jquery.ripples.min.js"></script>
