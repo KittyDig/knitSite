@@ -1,3 +1,35 @@
+$(document).ready(function () {
+
+  $(".sew-background").ripples({
+    resolution: 512,
+    dropRadius: 18,
+    perturbance: 0.03,
+    interactive: false
+  });
+
+  let lastMoveTime = 0;
+
+  $(document).on("mousemove", function (event) {
+
+    const now = Date.now();
+
+    // gentle delay between ripples
+    if (now - lastMoveTime < 140) return;
+
+    lastMoveTime = now;
+
+    $(".sew-background").ripples(
+      "drop",
+      event.clientX,
+      event.clientY,
+      14,      // ripple size
+      0.018    // ripple strength
+    );
+
+  });
+
+});
+
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
   const fishElements = document.querySelectorAll(".floating-categories a");
@@ -93,13 +125,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        const minDistance = (aWidth + bWidth) / 4;
+        const minDistance = (aWidth + bWidth) / 2.6;
 
         if (distance < minDistance && distance > 0) {
           const overlap = minDistance - distance;
 
-          const pushX = (dx / distance) * overlap * 0.003;
-          const pushY = (dy / distance) * overlap * 0.003;
+          const pushX = (dx / distance) * overlap * 0.004;
+          const pushY = (dy / distance) * overlap * 0.004;
 
           a.speedX -= pushX;
           a.speedY -= pushY;
