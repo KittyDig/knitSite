@@ -118,8 +118,20 @@ document.addEventListener("DOMContentLoaded", function () {
       item.x += item.speedX;
       item.y += item.speedY;
 
-      item.speedX *= 0.995;
-      item.speedY *= 0.995;
+            // gentle drag
+      item.speedX *= 0.998;
+      item.speedY *= 0.998;
+
+      // maintain minimum movement
+      const minSpeed = 0.15;
+
+      if (Math.abs(item.speedX) < minSpeed) {
+        item.speedX += (Math.random() - 0.5) * 0.08;
+      }
+
+      if (Math.abs(item.speedY) < minSpeed) {
+        item.speedY += (Math.random() - 0.5) * 0.08;
+      }
 
       if (item.x <= 0 || item.x + fishWidth >= containerWidth) {
         item.speedX *= -1;
