@@ -38,26 +38,28 @@ const modalTitle = document.getElementById("modal-title");
 const modalText = document.getElementById("modal-text");
 const modalClose = document.querySelector(".modal-close");
 
-cards.forEach(function (card) {
-  card.addEventListener("click", function () {
-    modalImage.src = card.dataset.image;
-    modalImage.alt = card.dataset.title;
-    modalTitle.textContent = card.dataset.title;
-    modalText.textContent = card.dataset.text;
+if (modal && modalImage && modalTitle && modalText && modalClose) {
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      modalImage.src = card.dataset.image;
+      modalImage.alt = card.dataset.title;
+      modalTitle.textContent = card.dataset.title;
+      modalText.textContent = card.dataset.text;
 
-    modal.classList.add("open");
+      modal.classList.add("open");
+    });
   });
-});
 
-modalClose.addEventListener("click", function () {
-  modal.classList.remove("open");
-});
-
-modal.addEventListener("click", function (event) {
-  if (event.target === modal) {
+  modalClose.addEventListener("click", function () {
     modal.classList.remove("open");
-  }
-});
+  });
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+      modal.classList.remove("open");
+    }
+  });
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
