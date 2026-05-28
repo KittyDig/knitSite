@@ -33,18 +33,28 @@ $(document).ready(function () {
 const cards = document.querySelectorAll(".card");
 
 const modal = document.getElementById("project-modal");
-const modalImage = document.getElementById("modal-image");
 const modalTitle = document.getElementById("modal-title");
 const modalText = document.getElementById("modal-text");
+const modalGallery = document.getElementById("modal-gallery");
 const modalClose = document.querySelector(".modal-close");
 
-if (modal && modalImage && modalTitle && modalText && modalClose) {
+if (modal && modalTitle && modalText && modalGallery && modalClose) {
   cards.forEach(function (card) {
     card.addEventListener("click", function () {
-      modalImage.src = card.dataset.image;
-      modalImage.alt = card.dataset.title;
       modalTitle.textContent = card.dataset.title;
       modalText.textContent = card.dataset.text;
+
+      modalGallery.innerHTML = "";
+
+      const images = card.dataset.gallery.split(",");
+
+      images.forEach(function (imagePath) {
+        const img = document.createElement("img");
+        img.src = imagePath.trim();
+        img.alt = card.dataset.title;
+
+        modalGallery.appendChild(img);
+      });
 
       modal.classList.add("open");
     });
@@ -60,7 +70,6 @@ if (modal && modalImage && modalTitle && modalText && modalClose) {
     }
   });
 }
-
 document.addEventListener("DOMContentLoaded", function () {
   const container = document.querySelector(".floating-categories");
   const fishElements = document.querySelectorAll(".floating-categories a");
