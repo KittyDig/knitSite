@@ -31,35 +31,86 @@
     <!-- gallery images -->
     <section class="gallery">
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Image of a short dress in a bee pattern">
-        <p>Project One</p>
-      </div>
+      <div 
+  class="card"
+  data-title="Project 2024.1"
+  data-gallery="
+    assets/crochet/2024_1_1.jpg,
+    assets/crochet/2024_1_2.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2024_1_1.jpg" alt="">
+  <p>Project 2024.1</p>
+</div>
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Placeholder image">
-        <p>Project Two</p>
-      </div>
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Placeholder image">
-        <p>Project Three</p>
-      </div>
+<div 
+  class="card"
+  data-title="Project 2024.2"
+  data-gallery="
+    assets/crochet/2024_2_1.jpg,
+    assets/crochet/2024_2_3.jpg,
+    assets/crochet/2024_2_4.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2024_2_1.jpg" alt="">
+  <p>Project 2024.2</p>
+</div>
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Placeholder image">
-        <p>Project Four</p>
-      </div>
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Placeholder image">
-        <p>Project Five</p>
-      </div>
+<div 
+  class="card"
+  data-title="Project 2024.3"
+  data-gallery="
+    assets/crochet/2024_3.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2024_3.jpg" alt="">
+  <p>Project 2024.3</p>
+</div>
 
-      <div class="card">
-        <img src="assets/image-placeholder.jpg" alt="Placeholder image">
-        <p>Project Six</p>
-      </div>
+
+<div 
+  class="card"
+  data-title="Project 2024.4"
+  data-gallery="
+    assets/crochet/2024_4.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2024_4.jpg" alt="">
+  <p>Project 2024.4</p>
+</div>
+
+
+<div 
+  class="card"
+  data-title="Project 2024.5"
+  data-gallery="
+    assets/crochet/2024_5_1.jpg,
+    assets/crochet/2024_5_2.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2024_5_1.jpg" alt="">
+  <p>Project 2024.5</p>
+</div>
+
+
+<div 
+  class="card"
+  data-title="Project 2025.1"
+  data-gallery="
+    assets/crochet/2025_1.jpg
+  "
+  data-text="Text about this crochet project."
+>
+  <img src="assets/crochet/2025_1.jpg" alt="">
+  <p>Project 2025.1</p>
+</div>
 
     </section>
 
@@ -73,6 +124,18 @@
     </footer>
 
   </main>
+
+  <div class="modal" id="project-modal">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+
+    <h2 id="modal-title"></h2>
+
+    <div id="modal-gallery" class="modal-gallery"></div>
+
+    <p id="modal-text"></p>
+  </div>
+</div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.ripples/0.5.3/jquery.ripples.min.js"></script>
